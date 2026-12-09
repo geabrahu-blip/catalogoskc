@@ -1,19 +1,79 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="icon" type="image/jpeg" href="/logo-victoria-navidad.jpeg" />
+    <link rel="preload" as="image" href="/logo-victoria-navidad.jpeg" fetchpriority="high" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta property="og:title" content="Catálogo SKC" />
-    <meta property="og:description" content="Bienvenido al catálogo de productos." />
-    <meta property="og:image" content="/logo.png" />
+    <meta name="theme-color" content="#5c0f32" />
+    <meta property="og:title" content="Victoria Shop — Catálogo" />
+    <meta property="og:description" content="Perfumes y Skincare originales en Victoria Shop." />
+    <meta property="og:image" content="/logo-victoria-navidad.jpeg" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="/logo.png" />
-    <title>Catálogo SKC</title>
+    <meta name="twitter:image" content="/logo-victoria-navidad.jpeg" />
+    <title>Victoria Shop — Catálogo</title>
+    <style>
+      .vs-initial-splash {
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at center, #7a1642 0%, #4a0c2a 70%, #34081e 100%);
+        color: #ffffff;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        perspective: 900px;
+      }
+      .vs-initial-logo-wrap {
+        width: 140px;
+        height: 140px;
+        border-radius: 9999px;
+        padding: 4px;
+        background: linear-gradient(135deg, #f7d774, #c5417b, #f7d774);
+        box-shadow: 0 0 35px rgba(247, 215, 116, 0.35), 0 12px 28px rgba(0, 0, 0, 0.4);
+        animation: vs-spin3d-init 2.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+        transform-style: preserve-3d;
+      }
+      .vs-initial-logo {
+        width: 100%;
+        height: 100%;
+        border-radius: 9999px;
+        object-fit: cover;
+        display: block;
+      }
+      .vs-initial-text {
+        margin-top: 20px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #f7d774;
+        opacity: 0.95;
+      }
+      @keyframes vs-spin3d-init {
+        0% { transform: rotateY(0deg); }
+        100% { transform: rotateY(360deg); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .vs-initial-logo-wrap { animation: none; }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="vs-initial-splash" aria-label="Cargando Victoria Shop">
+        <div class="vs-initial-logo-wrap">
+          <img
+            src="/logo-victoria-navidad.jpeg"
+            alt="Victoria Shop"
+            class="vs-initial-logo"
+            fetchpriority="high"
+          />
+        </div>
+        <p class="vs-initial-text">Victoria Shop</p>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

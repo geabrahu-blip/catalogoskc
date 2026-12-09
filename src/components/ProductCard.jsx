@@ -1,19 +1,14 @@
 import React from 'react';
-import { FaCartPlus } from 'react-icons/fa';
+import { FaPlus } from 'react-icons/fa';
 
-export default function ProductCard({ product, onAddToCart, onViewDetails }) {
-  // Use a fallback image if image is empty or missing
-  const imageUrl = product.image || 'https://via.placeholder.com/300x300?text=Sin+Imagen';
+export default function ProductCard({ product, onAddToCart, onViewDetails, priority = false }) {
+  const imageUrl = product.image || 'https://via.placeholder.com/400x500?text=Sin+Imagen';
 
-  // Convertir los precios a números para evitar problemas con datos antiguos guardados como texto
   const comparePriceNum = Number(product.comparePrice) || 0;
   const sellingPriceNum = Number(product.sellingPrice) || 0;
   const priceBsNum = Number(product.priceBs) || 0;
 
-  // Validar si existe descuento y si el precio de comparación es mayor al de venta
   const hasDiscount = comparePriceNum > 0 && comparePriceNum > sellingPriceNum;
-
-  // Calcular el porcentaje de descuento redondeado
   const discountPercentage = hasDiscount
     ? Math.round(((comparePriceNum - sellingPriceNum) / comparePriceNum) * 100)
     : 0;
@@ -21,88 +16,78 @@ export default function ProductCard({ product, onAddToCart, onViewDetails }) {
   const currentPrice = sellingPriceNum > 0 ? sellingPriceNum : priceBsNum;
 
   return (
-    <div className="bg-gradient-to-br from-skc-purple to-skc-purple-dark rounded-[1.2rem] shadow-[0_4px_20px_rgba(0,0,0,0.15)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.25)] transition-all duration-300 flex flex-col h-full border border-white/10 relative p-2 mt-2">
+    <article
+      onClick={() => onViewDetails && onViewDetails(product)}
+      className="group bg-white rounded-2xl shadow-[0_3px_14px_rgba(80,21,72,0.08)] hover:shadow-[0_8px_24px_rgba(80,21,72,0.16)] border border-skc-purple/15 overflow-hidden flex flex-col h-full cursor-pointer transition-all duration-200 active:scale-[0.99]"
+    >
+      {/* Full-bleed 4:5 Product Image */}
+      <div className="relative w-full aspect-[4/5] bg-[#faf4f7] overflow-hidden flex-shrink-0">
+        <img
+          src={imageUrl}
+          alt={product.name}
+          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : 'auto'}
+          decoding="async"
+        />
 
-      {/* Badge de Oferta desplazado hacia arriba y con animación */}
-      {hasDiscount && (
-        <div className="absolute -top-2 right-2 z-20 animate-pulse bg-red-500 text-white text-[10px] font-black px-2 py-1 rounded-full shadow-md tracking-wide">
-          -{discountPercentage}% OFERTA
-        </div>
-      )}
+        {/* Discount badge */}
+        {hasDiscount && (
+          <span className="absolute top-2 left-2 z-10 bg-gradient-to-r from-[#b91c1c] to-[#881337] text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-md tracking-wide">
+            -{discountPercentage}%
+          </span>
+        )}
 
-      {/* Sección Clickable para Ver Detalles */}
-      <div
-        className="cursor-pointer flex-grow flex flex-col"
-        onClick={() => onViewDetails && onViewDetails(product)}
-      >
-        {/* Imagen con contenedor que simula el fondo de la imagen de referencia */}
-        <div className="relative w-full aspect-square rounded-xl bg-transparent border border-white/20 overflow-hidden flex items-center justify-center mt-0">
-          <img
-            src={imageUrl}
-            alt={product.name}
-            className="w-full h-full object-cover rounded-xl"
-            loading="lazy"
-          />
-        </div>
-
-        <div className="p-1 pt-3 flex flex-col flex-grow">
-          {/* Marca */}
-          <p className="text-[10px] font-bold text-[#D4AF37] mb-1 uppercase tracking-wider">{product.brand}</p>
-
-          {/* Título */}
-          <h3 className="text-[13px] leading-tight font-bold text-white mb-2 flex-grow line-clamp-2 hover:text-gray-200 transition-colors">
-            {product.name}
-          </h3>
-
-          {/* Pastillas de Categoría / Presentación */}
-          <div className="flex flex-wrap gap-1 mb-2">
-            {product.presentation && (
-              <span className="text-[10px] font-semibold text-white bg-white/10 border border-white/20 px-2.5 py-0.5 rounded-full">
-                {product.presentation}
-              </span>
-            )}
-            {product.category && (
-              <span className="text-[10px] font-semibold text-white bg-white/10 border border-white/20 px-2.5 py-0.5 rounded-full">
-                {product.category}
-              </span>
-            )}
-          </div>
-        </div>
+        {/* Presentation pill overlaid neatly on photo */}
+        {product.presentation && (
+          <span className="absolute bottom-2 left-2 z-10 bg-white/90 backdrop-blur-sm text-skc-wine-deep text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm border border-skc-purple/10">
+            {product.presentation}
+          </span>
+        )}
       </div>
 
-      {/* Contenedor Inferior: Precio y Botón (No Clickable para Detalles) */}
-      <div className="px-1 pb-1 flex items-end justify-between mt-auto">
-          <div className="flex flex-col">
-            <span className="text-[9px] font-bold text-gray-300 uppercase tracking-wider mb-0.5">Precio</span>
-            {hasDiscount ? (
-              <>
-                <span className="text-[11px] text-gray-300 line-through decoration-gray-300 decoration-2 font-medium leading-none mb-1">
-                  Bs. {comparePriceNum.toFixed(2)}
-                </span>
-                <span className="text-[20px] md:text-[22px] font-black text-[#D4AF37] leading-none">
-                  Bs. {currentPrice.toFixed(2)}
-                </span>
-              </>
-            ) : (
-              <>
-                <span className="text-[20px] md:text-[22px] font-black text-white leading-none mt-1">
-                  Bs. {currentPrice.toFixed(2)}
-                </span>
-              </>
+      {/* Compact Info Body */}
+      <div className="p-2.5 sm:p-3 flex flex-col flex-grow">
+        {product.brand && (
+          <p className="text-[10px] font-extrabold text-skc-copper uppercase tracking-wider truncate mb-0.5">
+            {product.brand}
+          </p>
+        )}
+
+        <h3 className="text-[13px] sm:text-sm leading-snug font-bold text-gray-900 line-clamp-2 mb-2 flex-grow">
+          {product.name}
+        </h3>
+
+        {/* Price (no redundant "PRECIO" label) + Circular Wine/Gold "+" Button */}
+        <div className="flex items-end justify-between gap-2 mt-auto pt-1">
+          <div className="flex flex-col min-w-0">
+            {hasDiscount && (
+              <span className="text-[11px] text-gray-400 line-through font-medium leading-none mb-0.5">
+                Bs. {comparePriceNum.toFixed(2)}
+              </span>
             )}
+            <span
+              className={`text-[17px] sm:text-[19px] font-black leading-none tracking-tight ${
+                hasDiscount ? 'text-[#9f1239]' : 'text-skc-wine-deep'
+              }`}
+            >
+              Bs. {currentPrice.toFixed(2)}
+            </span>
           </div>
 
           <button
+            type="button"
             onClick={(e) => {
-              e.stopPropagation(); // Evitar que el click en "Añadir al carrito" abra el modal
-              onAddToCart(product, false);
+              e.stopPropagation();
+              onAddToCart && onAddToCart(product, false, 1);
             }}
-            className="bg-skc-copper hover:bg-opacity-90 text-white w-10 h-10 flex items-center justify-center rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-skc-copper focus:ring-opacity-50 shadow-md flex-shrink-0"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-[#7a1642] to-[#4a0c2a] hover:from-[#8f1c4f] hover:to-[#5c0f32] text-skc-gold-light border border-skc-gold/40 flex items-center justify-center shadow-md active:scale-90 transition flex-shrink-0"
             aria-label={`Añadir ${product.name} al carrito`}
           >
-            <FaCartPlus className="text-lg" />
+            <FaPlus className="text-sm" />
           </button>
         </div>
-    </div>
+      </div>
+    </article>
   );
 }
