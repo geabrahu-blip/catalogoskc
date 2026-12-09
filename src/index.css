@@ -9,7 +9,7 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #fdf2f7; /* light pink/purple background */
+  background-color: #fdf2f7;
 }
 
 /* Hide scrollbar for Chrome, Safari and Opera */
@@ -19,6 +19,85 @@ body {
 
 /* Hide scrollbar for IE, Edge and Firefox */
 .hide-scrollbar {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 3D Christmas Logo Spin (SplashLoader) */
+.vs-perspective {
+  perspective: 900px;
+}
+
+@keyframes vs-spin3d {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+
+.vs-animate-spin3d {
+  animation: vs-spin3d 2.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Bottom-sheet slide up animation */
+@keyframes vs-sheet-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.vs-animate-sheet-up {
+  animation: vs-sheet-up 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Snowfall (4A: 60fps pure CSS GPU-accelerated) */
+@keyframes vs-snow-fall {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--snow-opacity, 0.85);
+  }
+  50% {
+    transform: translate3d(var(--snow-sway, 18px), 52vh, 0) rotate(180deg);
+  }
+  90% {
+    opacity: var(--snow-opacity, 0.85);
+  }
+  100% {
+    transform: translate3d(calc(var(--snow-sway, 18px) * -0.6), 108vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.vs-snowflake {
+  position: absolute;
+  top: -10%;
+  left: var(--snow-left, 50%);
+  width: var(--snow-size, 12px);
+  height: var(--snow-size, 12px);
+  will-change: transform, opacity;
+  animation: vs-snow-fall var(--snow-duration, 12s) linear var(--snow-delay, 0s) infinite;
+  filter: drop-shadow(0 1px 2px rgba(110, 18, 59, 0.28));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vs-animate-spin3d,
+  .vs-snowflake,
+  .vs-animate-sheet-up {
+    animation: none !important;
+  }
+  .vs-snowflake {
+    display: none;
+  }
 }
